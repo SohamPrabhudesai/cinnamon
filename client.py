@@ -75,7 +75,7 @@ class MobileClipboardClient:
             print(f"Local clipboard: '{local_content[:30]}...'")
             print(f"Last clipboard: '{self.last_clipboard[:30]}...'")
             print(f"Are they different? {local_content != self.last_clipboard}")
-            
+
             if local_content != self.last_clipboard and local_content.strip():
                 print(f"Sending to server: '{local_content[:30]}...'")
                 requests.post(self.server_url, data=local_content, timeout=3)
@@ -95,7 +95,9 @@ class MobileClipboardClient:
         print("Cinnamon Mobile Client")
         print(f"Connecting to {self.server_ip}:8080")
         print("Clipboard sync active - press Ctrl+C to stop")
-        print("IMPORTANT: Keep Termux in foreground or use split screen for background clipboard access")
+        print(
+            "IMPORTANT: Keep Termux in foreground or use split screen for background clipboard access"
+        )
 
         # Test connection first
         try:
